@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  
+  <!-- SEO: Primary Title & Meta Description -->
+  <title>Swasthya Saathi - Health Tips in Hindi | घरेलू नुस्खे और आयुर्वेदिक उपाय</title>
+  <meta name="description" content="Swasthya Saathi AI से पाएं बेहतरीन Health Tips in Hindi. वजन कम करने (Weight Loss), गैस, कब्ज, बालों का झड़ना और स्किन केयर के लिए असरदार घरेलू नुस्खे और आयुर्वेदिक उपाय। अभी आजमाएं!" />
+  <meta name="keywords" content="health tips in hindi, gharelu nuskhe, ayurvedic upay, weight loss tips hindi, gas acidity cure, hair care tips hindi, immunity booster, swasthya saathi ai" />
+  
+  <!-- Open Graph / Facebook -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Swasthya Saathi - Health Tips & Gharelu Nuskhe" />
+  <meta property="og:description" content="AI द्वारा संचालित हिंदी हेल्थ टिप्स। अपनी समस्या बताएं और पाएं तुरंत घरेलू उपाय।" />
+  <meta property="og:image" content="https://cdn-icons-png.flaticon.com/512/2966/2966327.png" />
+
+  <!-- PWA & Icons -->
+  <link rel="manifest" href="./manifest.json" />
+  <meta name="theme-color" content="#0f766e" />
+  <link rel="icon" href="https://cdn-icons-png.flaticon.com/512/2966/2966327.png">
+
+  <!-- Fonts -->
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&family=Hind:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+  
+  <!-- Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind Config for Custom Animations
+    tailwind.config = {
+      theme: {
+        extend: {
+          animation: {
+            'fade-in': 'fadeIn 0.5s ease-out',
+            'slide-up': 'slideUp 0.5s ease-out',
+          },
+          keyframes: {
+            fadeIn: {
+              '0%': { opacity: '0' },
+              '100%': { opacity: '1' },
+            },
+            slideUp: {
+              '0%': { transform: 'translateY(20px)', opacity: '0' },
+              '100%': { transform: 'translateY(0)', opacity: '1' },
+            }
+          }
+        }
+      }
+    }
+  </script>
+
+  <!-- Global Error Handler -->
+  <script>
+    window.onerror = function(message, source, lineno, colno, error) {
+      console.error("Global Error:", message, error);
+      const root = document.getElementById('root');
+      // Only show error UI if app hasn't loaded properly
+      if (root && (!root.innerHTML || root.innerHTML.includes('Loading'))) {
+         root.innerHTML = `
+          <div style="padding: 20px; color: #ef4444; font-family: sans-serif; text-align: center; margin-top: 50px;">
+            <h2 style="font-size: 1.5rem; font-weight: bold; margin-bottom: 10px;">Something went wrong</h2>
+            <p style="background: #fee2e2; padding: 10px; border-radius: 8px; display: inline-block;">${message}</p>
+            <p style="font-size: 0.8rem; color: #666; margin-top: 20px;">Check the console for details.</p>
+          </div>
+        `;
+      }
+    };
+  </script>
+
+  <!-- Polyfill for process (Backup for browser) -->
+  <script>
+    window.process = window.process || { env: { NODE_ENV: 'development' } };
+  </script>
+
+  <!-- Service Worker Registration for PWA (Install App Support) -->
+  <script>
+    if ('serviceWorker' in navigator) {
+      window.addEventListener('load', () => {
+        navigator.serviceWorker.register('/sw.js')
+          .then(registration => {
+            console.log('SW registered: ', registration);
+          })
+          .catch(registrationError => {
+            console.log('SW registration failed: ', registrationError);
+          });
+      });
+    }
+  </script>
+<script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.2.3",
+    "react-dom/": "https://esm.sh/react-dom@^19.2.3/",
+    "react/": "https://esm.sh/react@^19.2.3/",
+    "lucide-react": "https://esm.sh/lucide-react@^0.561.0",
+    "@google/genai": "https://esm.sh/@google/genai@^1.34.0",
+    "react-markdown": "https://esm.sh/react-markdown@^10.1.0",
+    "vite": "https://esm.sh/vite@^7.3.0",
+    "@vitejs/plugin-react": "https://esm.sh/@vitejs/plugin-react@^5.1.2"
+  }
+}
+</script>
+</head>
+<body>
+  <div id="root">
+    <!-- Initial Loading State -->
+    <div style="display: flex; justify-content: center; align-items: center; height: 100vh; color: #0f766e; font-family: sans-serif;">
+      <div style="text-align: center;">
+        <svg style="animation: spin 1s linear infinite; width: 40px; height: 40px; margin-bottom: 10px;" xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24">
+          <circle style="opacity: 0.25;" cx="12" cy="12" r="10" stroke="currentColor" stroke-width="4"></circle>
+          <path style="opacity: 0.75;" fill="currentColor" d="M4 12a8 8 0 018-8V0C5.373 0 0 5.373 0 12h4zm2 5.291A7.962 7.962 0 014 12H0c0 3.042 1.135 5.824 3 7.938l3-2.647z"></path>
+        </svg>
+        <p>Swasthya Saathi Loading...</p>
+      </div>
+      <style>
+        @keyframes spin { 100% { transform: rotate(360deg); } }
+      </style>
+    </div>
+  </div>
+  <!-- Pointing to the main TypeScript entry file for Vite -->
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>
